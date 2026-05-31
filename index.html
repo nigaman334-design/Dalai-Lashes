@@ -3,9 +3,240 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dalai Lashes</title>
+    <title>Dalai Lashes &mdash; Luxury Beauty Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdf6ec 0%, #fbeadf 30%, #f9e4d4 60%, #fdf0e0 100%);
+            font-family: 'Lato', sans-serif;
+            color: #5a4a3a;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        /* Hero Section */
+        .hero {
+            width: 100%;
+            height: 90vh;
+            background: linear-gradient(160deg, #c9a84c 0%, #e8c98a 30%, #f2d6b3 60%, #f9c8c8 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 245, 235, 0.35);
+        }
+
+        .hero-placeholder {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d4a96a, #f0c9a0);
+            border: 4px solid rgba(255,255,255,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 32px rgba(180,130,80,0.25);
+        }
+
+        .hero-placeholder span {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #7a5c3a;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #3b2a1a;
+            letter-spacing: 0.05em;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 12px rgba(180,130,60,0.15);
+        }
+
+        .hero .tagline {
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: #7a5c3a;
+            margin-top: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+            margin: 1.5rem auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.85rem 2.5rem;
+            border: 1.5px solid #c9a84c;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #3b2a1a;
+            text-decoration: none;
+            background: rgba(255,255,255,0.5);
+            transition: background 0.3s, color 0.3s;
+            position: relative;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .hero-cta:hover {
+            background: #c9a84c;
+            color: #fff;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-label {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: #c9a84c;
+            margin-bottom: 1rem;
+        }
+
+        .main-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: #3b2a1a;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .main-content p {
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.9;
+            color: #7a5c4a;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Services */
+        .services {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.6);
+            border: 1px solid rgba(201,168,76,0.3);
+            padding: 2.5rem 2rem;
+            width: 250px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 24px rgba(180,130,80,0.08);
+        }
+
+        .service-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #3b2a1a;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card p {
+            font-size: 0.875rem;
+            color: #9a7a6a;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2.5rem;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: #b09070;
+            border-top: 1px solid rgba(201,168,76,0.2);
+            text-transform: uppercase;
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to Dalai Lashes</h1>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-placeholder">
+            <span>Studio Image</span>
+        </div>
+        <h1>Dalai Lashes</h1>
+        <div class="divider"></div>
+        <p class="tagline">Luxury Lash &amp; Beauty Studio</p>
+        <a class="hero-cta" href="#services">Explore Our Services</a>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <p class="section-label">Our Philosophy</p>
+        <h2>Crafted for the Refined Eye</h2>
+        <p>At Dalai Lashes, every treatment is a work of art. We blend premium techniques with the finest materials to deliver a bespoke beauty experience that enhances your natural elegance.</p>
+
+        <!-- Services -->
+        <div class="services" id="services">
+            <div class="service-card">
+                <h3>Classic Lashes</h3>
+                <p>Timeless, natural enhancement for a polished, everyday look that speaks volumes.</p>
+            </div>
+            <div class="service-card">
+                <h3>Volume &amp; Mega</h3>
+                <p>Dramatic, full-bodied lash sets tailored to your vision and lifestyle.</p>
+            </div>
+            <div class="service-card">
+                <h3>Lash Lifts</h3>
+                <p>A semi-permanent curl that elevates your natural lashes with zero maintenance.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Dalai Lashes &mdash; All Rights Reserved
+    </footer>
+
 </body>
 </html>
